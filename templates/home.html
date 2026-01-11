@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}KLDswag – Главная{% endblock %}
+
+{% block content %}
+  <style>
+    .festive-text {
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .new-year-greeting {
+      background: linear-gradient(135deg, #dc2626, #16a34a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 5px rgba(220, 38, 38, 0.5)); }
+      to { filter: drop-shadow(0 0 15px rgba(22, 163, 74, 0.8)); }
+    }
+    .feature-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+  </style>
+
+  <div class="text-center py-5 text-white">
+    <h1 class="display-3 fw-bold mb-3 festive-text">KLDswag 🔥</h1>
+    <p class="lead mb-4 festive-text">
+      Продаём <span class="fw-bold text-warning">зипки, худи и кроссы</span> ⚡<br>
+      Работаем с 2025 года для всей Калининградской области 💛
+    </p>
+    <a href="{% url 'clothes' %}" class="btn btn-gradient btn-lg mb-4">
+      👕 Смотреть одежду
+    </a>
+    <div class="mt-4">
+      <h2 class="display-4 fw-bold new-year-greeting">
+        С наступающим Новым Годом! 🎄
+      </h2>
+      <p class="lead text-warning mt-3">
+        ✨ Пусть 2026 год принесёт стиль и комфорт! ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- Блоки с картинками и текстом -->
+  <div class="container my-5">
+    <!-- Первый блок: картинка слева, текст справа -->
+    <div class="row align-items-center mb-5">
+      <div class="col-12 col-md-6 mb-3 mb-md-0">
+        <img src="https://avatars.mds.yandex.net/i?id=325edda95df3db4ba4a5a866d567ea3aa5499a32-7043127-images-thumbs&n=13" alt="Новогодние скидки" class="feature-img shadow">
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="card border-0 bg-transparent">
+          <div class="card-body text-white">
+            <h3 class="fw-bold text-warning mb-3">🎉 Новогодние скидки!</h3>
+            <p class="lead">
+              Мы недавно запустили Новогодние Скидки! Успейте купить, ведь эти скидки бывают только раз в году! 
+              <strong class="text-success">С наступающим 2026 Годом!</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Второй блок: текст слева, картинка справа -->
+    <div class="row align-items-center mb-5">
+      <div class="col-12 col-md-6 order-md-2 mb-3 mb-md-0">
+        <img src="https://avatars.mds.yandex.net/i?id=9617519c27d7ff3304ba3c87770e6295ab29b9fd-12643411-images-thumbs&n=13" alt="Отзывы клиентов" class="feature-img shadow">
+      </div>
+      <div class="col-12 col-md-6 order-md-1">
+        <div class="card border-0 bg-transparent">
+          <div class="card-body text-white">
+            <h3 class="fw-bold text-warning mb-3">💬 Новые отзывы!</h3>
+            <p class="lead">
+              Мы недавно добавили Отзывы! Их можно написать через наш 
+              <strong class="text-info">Телеграм!</strong> Поделитесь своим опытом покупок.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Третий блок: картинка по центру, текст снизу -->
+    <div class="text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <img src="https://cdn.qwenlm.ai/output/55703213-8483-48c1-8fb2-a926e65fe5b5/t2i/bfd9cefc-f0ca-45ed-874a-d83d140c7bfe/1766324683.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiNTU3MDMyMTMtODQ4My00OGMxLThmYjItYTkyNmU2NWZlNWI1IiwicmVzb3VyY2VfaWQiOiIxNzY2MzI0NjgzIiwicmVzb3VyY2VfY2hhdF9pZCI6ImFlOTgzNWIyLTIzMTAtNGNmNC1iYjBiLTU5YjNlMmY0ZWE3OSJ9.F7MzZe683_Y6sj9Q5u33DhOyuFft-U8cFl30FL_XkWs&x-oss-process=image/resize,m_mfit,w_450,h_450" alt="Наша команда" class="feature-img shadow w-100">
+        </div>
+      </div>
+      <div class="card border-0 bg-transparent mt-4">
+        <div class="card-body text-white">
+          <h3 class="fw-bold text-warning mb-3">❤️ Спасибо за доверие!</h3>
+          <p class="lead">
+            Наш сайт хоть и работает с 2025 года, НО мы даём гарантию на всю одежду. 
+            Мы становимся больше и скоро будем по всему СНГ! 
+            <strong class="text-white">Спасибо что вы с нами! ❤️🎁</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+
+

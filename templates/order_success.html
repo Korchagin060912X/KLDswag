@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ оплачен – KLDswag{% endblock %}
+
+{% block content %}
+  <div class="text-center py-5 text-white">
+    <h2 class="mb-3">✅ Заказ оплачен!</h2>
+    <p class="lead">Ожидайте, мы уже собираем ваш заказ 🧵</p>
+    <p class="mb-4">
+      Номер заказа: <strong>#{{ order.id }}</strong>
+    </p>
+    <a href="{% url 'home' %}" class="btn btn-gradient">⬅️ Вернуться на главную</a>
+  </div>
+{% endblock %}
+
+
+

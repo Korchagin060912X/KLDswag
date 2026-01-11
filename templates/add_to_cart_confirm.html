@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить в корзину – KLDswag{% endblock %}
+
+{% block content %}
+  <div class="card shadow border-0 p-4">
+    <h2 class="mb-3">🛒 Добавляем товар?</h2>
+    <p class="mb-4">
+      Товар: <strong>{{ product.name }}</strong><br>
+      Цена: {{ product.price }} ₽
+    </p>
+    <p class="mb-3">Добавить в корзину?</p>
+
+    <form method="post" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-gradient me-2">Да 😎</button>
+    </form>
+    <a href="{% url 'clothes' %}" class="btn btn-outline-secondary">Нет 🙅‍♂️</a>
+  </div>
+{% endblock %}
+
+
+

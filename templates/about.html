@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}О нас – KLDswag{% endblock %}
+
+{% block content %}
+  <div class="card shadow border-0 p-4 mb-5">
+    <h2 class="mb-3">🚀 О нас</h2>
+    <p class="lead">
+      KLDswag — локальный бренд одежды из Калининградской области, который живёт уличной культурой и вдохновляется Балтикой 🌊
+    </p>
+    <p>
+      С <strong>2025 года</strong> создаём <strong>зипки, худи и кроссы</strong> с честными ценами и ярким стилем 🔥
+    </p>
+    <p>
+      Мы внимательно относимся к каждому заказу, чтобы вы получили именно то, что хотели, вовремя и без лишних проблем 💼✨
+    </p>
+    <p>
+      Наши соцсети: <strong>TikTok - KLDswag_Official</strong> , <strong>Telegram - KLDswag_Official</strong>
+    </p>
+  </div>
+
+  <!-- Отзывы -->
+  {% if review_pages %}
+    <div class="card shadow border-0 p-4">
+      <h3 class="mb-4 text-center">💬 Отзывы наших клиентов</h3>
+      
+      <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          {% for page in review_pages %}
+            <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></button>
+          {% endfor %}
+        </div>
+        
+        <div class="carousel-inner">
+          {% for page in review_pages %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+              <div class="row g-4">
+                {% for review in page %}
+                  <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                          <h5 class="card-title mb-0">{{ review.name }}</h5>
+                          <span class="text-warning fs-5">{{ review.get_stars_display }}</span>
+                        </div>
+                        <p class="card-text">{{ review.comment }}</p>
+                        <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        
+        {% if review_pages|length > 1 %}
+          <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+
+
+

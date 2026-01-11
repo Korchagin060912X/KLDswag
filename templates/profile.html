@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль – KLDswag{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-12 col-lg-4">
+      <div class="card shadow border-0">
+        <div class="card-body">
+          <h3 class="card-title mb-3">👤 Профиль</h3>
+          <p class="mb-1"><strong>Имя:</strong> {{ user.username }}</p>
+          <p class="mb-1"><strong>Email:</strong> {{ user.email|default:"не указан" }}</p>
+          <p class="mb-1"><strong>Заказов:</strong> {{ orders_count }}</p>
+          <p class="mb-1"><strong>Потрачено:</strong> {{ total_spent }} ₽</p>
+          <p class="text-muted small mt-3">Спасибо, что с нами! 💛</p>
+          <a href="{% url 'logout' %}" class="btn btn-danger w-100 mt-3">🚪 Выйти из аккаунта</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-8">
+      <div class="card shadow border-0">
+        <div class="card-body">
+          <h4 class="card-title mb-4">🛒 Ваши заказы</h4>
+          {% if orders %}
+            {% for order in orders %}
+              <div class="card mb-3 shadow-sm border-0">
+                <div class="card-header bg-warning fw-bold">
+                  📦 Заказ #{{ order.id }} • {{ order.created_at|date:"d.m.Y H:i" }}
+                </div>
+                <div class="card-body">
+                  <div class="row mb-3">
+                    <div class="col-12 col-md-6 mb-2 mb-md-0">
+                      <p class="mb-1"><strong>📍 Адрес:</strong> {{ order.street }}</p>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <p class="mb-1"><strong>🕐 Время доставки:</strong> {{ order.delivery_time }}</p>
+                    </div>
+                  </div>
+                  <h6 class="fw-bold mb-3 border-bottom pb-2">📦 Товары в заказе:</h6>
+                  <div class="table-responsive">
+                    <table class="table table-sm">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Товар</th>
+                          <th class="d-none d-md-table-cell">Размер</th>
+                          <th>Кол-во</th>
+                          <th class="d-none d-sm-table-cell">Цена</th>
+                          <th>Сумма</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for item in order.items.all %}
+                          <tr>
+                            <td>
+                              <div>👕 {{ item.product.name }}</div>
+                              <div class="d-md-none text-muted small">{{ item.get_size_display }}</div>
+                            </td>
+                            <td class="d-none d-md-table-cell">{{ item.get_size_display }}</td>
+                            <td>{{ item.quantity }} шт.</td>
+                            <td class="d-none d-sm-table-cell">{{ item.product.price }} ₽</td>
+                            <td class="fw-bold">{% widthratio item.product.price 1 item.quantity %} ₽</td>
+                          </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="text-center py-5">
+              <p class="text-muted mb-3">Пока нет заказов. Добавьте что-нибудь из каталога! 💼</p>
+              <a href="{% url 'clothes' %}" class="btn btn-gradient">👕 Перейти к одежде</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+

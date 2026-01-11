@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% load widget_tweaks %}
+
+{% block title %}Оформление заказа – KLDswag{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <h2 class="mb-4 text-white text-center">💳 Оформление заказа</h2>
+
+      <form method="post" class="card p-4 shadow-sm bg-white">
+        {% csrf_token %}
+
+        <div class="mb-4">
+          <h5 class="text-primary mb-3">📍 Информация о доставке</h5>
+          
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.street.id_for_label }}">{{ form.street.label }}</label>
+            {{ form.street|add_class:"form-control" }}
+            {% if form.street.help_text %}
+              <div class="form-text">{{ form.street.help_text }}</div>
+            {% endif %}
+            {% for error in form.street.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.delivery_time.id_for_label }}">{{ form.delivery_time.label }}</label>
+            {{ form.delivery_time|add_class:"form-control" }}
+            {% if form.delivery_time.help_text %}
+              <div class="form-text">{{ form.delivery_time.help_text }}</div>
+            {% endif %}
+            {% for error in form.delivery_time.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <hr class="my-4">
+        
+        <div class="mb-4">
+          <h5 class="text-primary mb-3">🧵 Параметры товаров</h5>
+          <div class="row g-3">
+            {% for field in form %}
+              {% if field.name|slice:":5" == "size_" or field.name|slice:":9" == "quantity_" %}
+                <div class="col-12 col-sm-6">
+                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field|add_class:"form-control" }}
+                  {% for error in field.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-gradient btn-lg">
+            ✅ Оплатить заказ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+
